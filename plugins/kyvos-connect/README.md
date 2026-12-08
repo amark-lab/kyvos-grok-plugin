@@ -1,0 +1,91 @@
+# kyvos-connect
+
+A Grok Build plugin that connects to a Kyvos MCP server. It works in both the
+Grok Build desktop app (ex-Cursor) and the Grok Build terminal app (TUI).
+
+The plugin ships no URL or names of its own. Each user sets three values:
+
+| Variable             | What it is                              | Example                       |
+|----------------------|-----------------------------------------|-------------------------------|
+| `KYVOS_URL`          | Full Kyvos MCP endpoint                 | `https://mcp.example.com/mcp` |
+| `KYVOS_FOLDER_NAME`  | Kyvos folder holding the semantic models | `your-folder-name`            |
+| `KYVOS_ENTITY_NAME`  | Kyvos AI space to use                   | `your-aispace-name`           |
+
+The folder and AI space names are sent to the server as the
+`Kyvos-Folder-Name` and `Kyvos-Entity-Name` request headers.
+
+## Install
+
+This plugin is listed in the `kyvos-grok-plugins` marketplace at the root of
+this repository (`.cursor-plugin/marketplace.json` for the desktop app,
+`.grok-plugin/marketplace.json` for the TUI).
+
+- **From the marketplace:** add this repository as a plugin marketplace in
+  Grok Build, then install `kyvos-connect` from it.
+- **Desktop, local copy:** copy this folder to `~/.cursor/plugins/local/kyvos-connect/` and restart the app.
+- **TUI, local copy:** install the plugin from this folder with Grok Build's plugin command.
+
+## Configure
+
+Pick one route, in this order of preference.
+
+### 1. Desktop: Configure screen
+
+Open **Plugins → kyvos-connect → Configure** and fill in **Kyvos MCP URL**,
+**Kyvos folder name** and **Kyvos AI space name**.
+
+### 2. Desktop or TUI: environment variables
+
+Set the three variables, then fully quit and reopen Grok Build.
+
+- **Windows:** Start → "Edit environment variables for your account" → New, once per variable.
+- **Mac or Linux:** add to `~/.zshrc` or `~/.bashrc`:
+
+  ```bash
+  export KYVOS_URL="https://mcp.example.com/mcp"
+  export KYVOS_FOLDER_NAME="your-folder-name"
+  export KYVOS_ENTITY_NAME="your-aispace-name"
+  ```
+
+- **Mac, if the Dock-launched app doesn't pick them up:** run
+  `launchctl setenv KYVOS_URL "..."` (and the same for the other two), or start
+  the app from a terminal.
+
+### 3. TUI: your own config
+
+Add the server to `~/.grok/config.toml`:
+
+```toml
+[mcp_servers.kyvos-mcp-server]
+url = "${KYVOS_URL}"
+
+[mcp_servers.kyvos-mcp-server.headers]
+Kyvos-Folder-Name = "${KYVOS_FOLDER_NAME}"
+Kyvos-Entity-Name = "${KYVOS_ENTITY_NAME}"
+```
+
+### 4. Fallback: your own mcp.json
+
+Copy this block into `~/.cursor/mcp.json` with your real values, then disable
+the plugin's copy of the server so two don't run:
+
+```json
+{
+  "mcpServers": {
+    "kyvos-mcp-server": {
+      "url": "https://mcp.example.com/mcp",
+      "headers": {
+        "Kyvos-Folder-Name": "your-folder-name",
+        "Kyvos-Entity-Name": "your-aispace-name"
+      }
+    }
+  }
+}
+```
+
+Never edit the plugin's cached files: plugin updates overwrite them.
+
+## Check it works
+
+- **Desktop:** the server shows as connected in **Settings → MCP**.
+- **TUI:** `grok mcp list` shows `kyvos-mcp-server`, and `grok mcp doctor` reports it healthy.

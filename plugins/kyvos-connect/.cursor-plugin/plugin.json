@@ -1,0 +1,26 @@
+{
+  "name": "kyvos-connect",
+  "version": "0.1.0",
+  "description": "Connects Grok Build to a Kyvos MCP server, scoped to one Kyvos folder and AI space.",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "KYVOS_URL": {
+        "type": "string",
+        "title": "Kyvos MCP URL",
+        "description": "Full Kyvos MCP endpoint, e.g. https://mcp.example.com/mcp"
+      },
+      "KYVOS_FOLDER_NAME": {
+        "type": "string",
+        "title": "Kyvos folder name",
+        "description": "Kyvos folder that holds the semantic models, e.g. Sales"
+      },
+      "KYVOS_ENTITY_NAME": {
+        "type": "string",
+        "title": "Kyvos AI space name",
+        "description": "Kyvos AI space to use, e.g. Sales Analytics"
+      }
+    },
+    "required": ["KYVOS_URL", "KYVOS_FOLDER_NAME", "KYVOS_ENTITY_NAME"]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "kyvos-grok-plugins",
+  "owner": {
+    "name": "Kyvos Team"
+  },
+  "metadata": {
+    "description": "Kyvos plugins for Grok Build: connect to a Kyvos MCP server scoped to one folder and AI space."
+  },
+  "plugins": [
+    {
+      "name": "kyvos-connect",
+      "source": "./plugins/kyvos-connect",
+      "description": "Connects Grok Build to a Kyvos MCP server, scoped to one Kyvos folder and AI space."
+    }
+  ]
+}

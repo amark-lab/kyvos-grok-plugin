@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "kyvos-mcp-server": {
+      "url": "${KYVOS_URL}",
+      "headers": {
+        "Kyvos-Folder-Name": "${KYVOS_FOLDER_NAME}",
+        "Kyvos-Entity-Name": "${KYVOS_ENTITY_NAME}"
+      }
+    }
+  }
+}
