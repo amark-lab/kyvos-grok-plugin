@@ -36,23 +36,45 @@ Pick one route, in this order of preference.
 Open **Plugins → kyvos-connect → Configure**, fill in **Kyvos MCP URL**,
 **Kyvos folder name** and **Kyvos AI space name**, and pick a **Kyvos toolkit**.
 
-### 2. Desktop or TUI: environment variables
+### 2. Desktop: environment variables
 
-Set the four variables, then fully quit and reopen Grok Build.
+The plugin's own server reads its values only from the Configure screen, not
+from environment variables. To use environment variables instead, run the
+server from your own `~/.cursor/mcp.json`, which reads them with `${env:NAME}`.
 
-- **Windows:** Start → "Edit environment variables for your account" → New, once per variable.
-- **Mac or Linux:** add to `~/.zshrc` or `~/.bashrc`:
+1. Set the four variables.
+   - **Windows:** Start → "Edit environment variables for your account" → New, once per variable.
+   - **Mac or Linux:** add to `~/.zshrc` or `~/.bashrc`:
 
-  ```bash
-  export KYVOS_BASE_URL="https://mcp.example.com/mcp"
-  export KYVOS_FOLDER_NAME="your-folder-name"
-  export KYVOS_SPACE_NAME="your-aispace-name"
-  export KYVOS_TOOLKIT="building_blocks"   # or insights
-  ```
+     ```bash
+     export KYVOS_BASE_URL="https://mcp.example.com/mcp"
+     export KYVOS_FOLDER_NAME="your-folder-name"
+     export KYVOS_SPACE_NAME="your-aispace-name"
+     export KYVOS_TOOLKIT="building_blocks"   # or insights
+     ```
 
-- **Mac, if the Dock-launched app doesn't pick them up:** run
-  `launchctl setenv KYVOS_BASE_URL "..."` (and the same for the other three), or start
-  the app from a terminal.
+   - **Mac, if the Dock-launched app doesn't pick them up:** run
+     `launchctl setenv KYVOS_BASE_URL "..."` (and the same for the other three),
+     or start the app from a terminal.
+
+2. Add this block to `~/.cursor/mcp.json`:
+
+   ```json
+   {
+     "mcpServers": {
+       "kyvos-mcp-server": {
+         "url": "${env:KYVOS_BASE_URL}?toolkit=${env:KYVOS_TOOLKIT}",
+         "headers": {
+           "Kyvos-Folder-Name": "${env:KYVOS_FOLDER_NAME}",
+           "Kyvos-Entity-Name": "${env:KYVOS_SPACE_NAME}"
+         }
+       }
+     }
+   }
+   ```
+
+3. Turn off the plugin's copy of `kyvos-mcp-server` so two don't run, then fully
+   quit and reopen Grok Build.
 
 ### 3. TUI: your own config
 
