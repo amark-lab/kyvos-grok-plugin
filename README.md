@@ -14,15 +14,52 @@ desktop app (ex-Cursor) and the Grok Build terminal app (TUI).
 |-----------------|---------------------------|---------------------------------------------------------------------|
 | `kyvos-connect` | `plugins/kyvos-connect/`  | Connects to a Kyvos MCP server (`kyvos-mcp-server`), scoped to one folder, AI space and toolkit |
 
-## Add the marketplace
+## Getting started
 
-In Grok Build, add this repository as a plugin marketplace:
+Don't download this repository as a ZIP. Grok Build reads a marketplace with
+git, and a ZIP has no `.git` folder, so loading it fails (see
+[Troubleshooting](#troubleshooting)). Use one of these instead.
+
+### 1. Add the marketplace from GitHub (recommended)
+
+In Grok Build, add this URL as a plugin marketplace:
 
 ```text
 https://github.com/amark-lab/kyvos-grok-plugin
 ```
 
-Then install `kyvos-connect` from it.
+Then install `kyvos-connect` from it and fill in **Configure**
+(see [Configure](#configure)). You get updates when the repository changes.
+
+### 2. Clone it and add the local folder
+
+If you want a local copy, clone it with git:
+
+```bash
+git clone https://github.com/amark-lab/kyvos-grok-plugin.git
+```
+
+Then add the cloned folder as a plugin marketplace in Grok Build. Run
+`git pull` in it to get updates.
+
+### 3. Install only the plugin, without a marketplace
+
+- **Desktop:** copy `plugins/kyvos-connect/` to `~/.cursor/plugins/local/kyvos-connect/` and restart Grok Build.
+- **TUI:** install the plugin from `plugins/kyvos-connect/` with Grok Build's plugin command.
+
+This needs no git, so a ZIP download works here, but you won't get updates
+automatically.
+
+## Troubleshooting
+
+**"Failed to resolve git ref "HEAD" … does not appear to be a git repository"**
+
+The marketplace was added from a folder that isn't a git repository, usually
+a ZIP download. To fix it:
+
+1. In Grok Build, uninstall `kyvos-connect` and remove that marketplace.
+2. Add the marketplace again using option 1 or 2 above.
+3. Install `kyvos-connect` and fill in **Configure** again.
 
 ## kyvos-connect
 
@@ -38,11 +75,6 @@ The plugin ships no URL or names of its own. Each user sets four values:
 The folder and AI space names are sent to the server as the
 `Kyvos-Folder-Name` and `Kyvos-Entity-Name` request headers. The toolkit is
 added to the URL as `?toolkit=<value>`.
-
-### Install without the marketplace
-
-- **Desktop:** copy `plugins/kyvos-connect/` to `~/.cursor/plugins/local/kyvos-connect/` and restart the app.
-- **TUI:** install the plugin from `plugins/kyvos-connect/` with Grok Build's plugin command.
 
 ### Configure
 
