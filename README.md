@@ -1,7 +1,30 @@
-# kyvos-connect
+# kyvos-grok-plugins
 
-A Grok Build plugin that connects to a Kyvos MCP server. It works in both the
-Grok Build desktop app (ex-Cursor) and the Grok Build terminal app (TUI).
+A Grok Build plugin marketplace for Kyvos. It works in both the Grok Build
+desktop app (ex-Cursor) and the Grok Build terminal app (TUI).
+
+| File                               | Read by          |
+|------------------------------------|------------------|
+| `.cursor-plugin/marketplace.json`  | Desktop app      |
+| `.grok-plugin/marketplace.json`    | TUI              |
+
+## Plugins
+
+| Plugin          | Folder                    | What it does                                                        |
+|-----------------|---------------------------|---------------------------------------------------------------------|
+| `kyvos-connect` | `plugins/kyvos-connect/`  | Connects to a Kyvos MCP server (`kyvos-mcp-server`), scoped to one folder, AI space and toolkit |
+
+## Add the marketplace
+
+In Grok Build, add this repository as a plugin marketplace:
+
+```text
+https://github.com/amark-lab/kyvos-grok-plugin
+```
+
+Then install `kyvos-connect` from it.
+
+## kyvos-connect
 
 The plugin ships no URL or names of its own. Each user sets four values:
 
@@ -16,27 +39,21 @@ The folder and AI space names are sent to the server as the
 `Kyvos-Folder-Name` and `Kyvos-Entity-Name` request headers. The toolkit is
 added to the URL as `?toolkit=<value>`.
 
-## Install
+### Install without the marketplace
 
-This plugin is listed in the `kyvos-grok-plugins` marketplace at the root of
-this repository (`.cursor-plugin/marketplace.json` for the desktop app,
-`.grok-plugin/marketplace.json` for the TUI).
+- **Desktop:** copy `plugins/kyvos-connect/` to `~/.cursor/plugins/local/kyvos-connect/` and restart the app.
+- **TUI:** install the plugin from `plugins/kyvos-connect/` with Grok Build's plugin command.
 
-- **From the marketplace:** add this repository as a plugin marketplace in
-  Grok Build, then install `kyvos-connect` from it.
-- **Desktop, local copy:** copy this folder to `~/.cursor/plugins/local/kyvos-connect/` and restart the app.
-- **TUI, local copy:** install the plugin from this folder with Grok Build's plugin command.
-
-## Configure
+### Configure
 
 Pick one route, in this order of preference.
 
-### 1. Desktop: Configure screen
+#### 1. Desktop: Configure screen
 
 Open **Plugins → kyvos-connect → Configure**, fill in **Kyvos MCP URL**,
 **Kyvos folder name** and **Kyvos AI space name**, and pick a **Kyvos toolkit**.
 
-### 2. Desktop: environment variables
+#### 2. Desktop: environment variables
 
 The plugin's own server reads its values only from the Configure screen, not
 from environment variables. To use environment variables instead, run the
@@ -76,7 +93,7 @@ server from your own `~/.cursor/mcp.json`, which reads them with `${env:NAME}`.
 3. Turn off the plugin's copy of `kyvos-mcp-server` so two don't run, then fully
    quit and reopen Grok Build.
 
-### 3. TUI: your own config
+#### 3. TUI: your own config
 
 Add the server to `~/.grok/config.toml`:
 
@@ -89,7 +106,7 @@ Kyvos-Folder-Name = "${KYVOS_FOLDER_NAME}"
 Kyvos-Entity-Name = "${KYVOS_SPACE_NAME}"
 ```
 
-### 4. Fallback: your own mcp.json
+#### 4. Fallback: your own mcp.json
 
 Copy this block into `~/.cursor/mcp.json` with your real values, then disable
 the plugin's copy of the server so two don't run:
@@ -110,7 +127,7 @@ the plugin's copy of the server so two don't run:
 
 Never edit the plugin's cached files: plugin updates overwrite them.
 
-## Check it works
+### Check it works
 
 - **Desktop:** the server shows as connected in **Settings → MCP**.
 - **TUI:** `grok mcp list` shows `kyvos-mcp-server`, and `grok mcp doctor` reports it healthy.
