@@ -5,7 +5,7 @@
   "variables": {
     "type": "object",
     "properties": {
-      "KYVOS_URL": {
+      "KYVOS_BASE_URL": {
         "type": "string",
         "title": "Kyvos MCP URL",
         "description": "Full Kyvos MCP endpoint, e.g. https://mcp.example.com/mcp"
@@ -15,12 +15,19 @@
         "title": "Kyvos folder name",
         "description": "Kyvos folder that holds the semantic models, e.g. Sales"
       },
-      "KYVOS_ENTITY_NAME": {
+      "KYVOS_SPACE_NAME": {
         "type": "string",
         "title": "Kyvos AI space name",
         "description": "Kyvos AI space to use, e.g. Sales Analytics"
+      },
+      "KYVOS_TOOLKIT": {
+        "type": "string",
+        "title": "Kyvos toolkit",
+        "description": "Which Kyvos toolkit the server exposes: building_blocks or insights",
+        "enum": ["building_blocks", "insights"],
+        "default": "building_blocks"
       }
     },
-    "required": ["KYVOS_URL", "KYVOS_FOLDER_NAME", "KYVOS_ENTITY_NAME"]
+    "required": ["KYVOS_BASE_URL", "KYVOS_FOLDER_NAME", "KYVOS_SPACE_NAME", "KYVOS_TOOLKIT"]
   }
 }

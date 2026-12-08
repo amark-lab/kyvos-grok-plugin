@@ -3,16 +3,18 @@
 A Grok Build plugin that connects to a Kyvos MCP server. It works in both the
 Grok Build desktop app (ex-Cursor) and the Grok Build terminal app (TUI).
 
-The plugin ships no URL or names of its own. Each user sets three values:
+The plugin ships no URL or names of its own. Each user sets four values:
 
-| Variable             | What it is                              | Example                       |
-|----------------------|-----------------------------------------|-------------------------------|
-| `KYVOS_URL`          | Full Kyvos MCP endpoint                 | `https://mcp.example.com/mcp` |
+| Variable             | What it is                               | Example                       |
+|----------------------|------------------------------------------|-------------------------------|
+| `KYVOS_BASE_URL`     | Kyvos MCP endpoint, with no `?` query    | `https://mcp.example.com/mcp` |
 | `KYVOS_FOLDER_NAME`  | Kyvos folder holding the semantic models | `your-folder-name`            |
-| `KYVOS_ENTITY_NAME`  | Kyvos AI space to use                   | `your-aispace-name`           |
+| `KYVOS_SPACE_NAME`   | Kyvos AI space to use                    | `your-aispace-name`           |
+| `KYVOS_TOOLKIT`      | `building_blocks` or `insights`          | `building_blocks` (default)   |
 
 The folder and AI space names are sent to the server as the
-`Kyvos-Folder-Name` and `Kyvos-Entity-Name` request headers.
+`Kyvos-Folder-Name` and `Kyvos-Entity-Name` request headers. The toolkit is
+added to the URL as `?toolkit=<value>`.
 
 ## Install
 
@@ -31,24 +33,25 @@ Pick one route, in this order of preference.
 
 ### 1. Desktop: Configure screen
 
-Open **Plugins → kyvos-connect → Configure** and fill in **Kyvos MCP URL**,
-**Kyvos folder name** and **Kyvos AI space name**.
+Open **Plugins → kyvos-connect → Configure**, fill in **Kyvos MCP URL**,
+**Kyvos folder name** and **Kyvos AI space name**, and pick a **Kyvos toolkit**.
 
 ### 2. Desktop or TUI: environment variables
 
-Set the three variables, then fully quit and reopen Grok Build.
+Set the four variables, then fully quit and reopen Grok Build.
 
 - **Windows:** Start → "Edit environment variables for your account" → New, once per variable.
 - **Mac or Linux:** add to `~/.zshrc` or `~/.bashrc`:
 
   ```bash
-  export KYVOS_URL="https://mcp.example.com/mcp"
+  export KYVOS_BASE_URL="https://mcp.example.com/mcp"
   export KYVOS_FOLDER_NAME="your-folder-name"
-  export KYVOS_ENTITY_NAME="your-aispace-name"
+  export KYVOS_SPACE_NAME="your-aispace-name"
+  export KYVOS_TOOLKIT="building_blocks"   # or insights
   ```
 
 - **Mac, if the Dock-launched app doesn't pick them up:** run
-  `launchctl setenv KYVOS_URL "..."` (and the same for the other two), or start
+  `launchctl setenv KYVOS_BASE_URL "..."` (and the same for the other three), or start
   the app from a terminal.
 
 ### 3. TUI: your own config
@@ -57,11 +60,11 @@ Add the server to `~/.grok/config.toml`:
 
 ```toml
 [mcp_servers.kyvos-mcp-server]
-url = "${KYVOS_URL}"
+url = "${KYVOS_BASE_URL}?toolkit=${KYVOS_TOOLKIT}"
 
 [mcp_servers.kyvos-mcp-server.headers]
 Kyvos-Folder-Name = "${KYVOS_FOLDER_NAME}"
-Kyvos-Entity-Name = "${KYVOS_ENTITY_NAME}"
+Kyvos-Entity-Name = "${KYVOS_SPACE_NAME}"
 ```
 
 ### 4. Fallback: your own mcp.json
@@ -73,7 +76,7 @@ the plugin's copy of the server so two don't run:
 {
   "mcpServers": {
     "kyvos-mcp-server": {
-      "url": "https://mcp.example.com/mcp",
+      "url": "https://mcp.example.com/mcp?toolkit=building_blocks",
       "headers": {
         "Kyvos-Folder-Name": "your-folder-name",
         "Kyvos-Entity-Name": "your-aispace-name"
