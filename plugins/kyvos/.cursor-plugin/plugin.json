@@ -3,7 +3,7 @@
   "displayName": "Kyvos",
   "version": "0.1.0",
   "description": "Connects Grok Build to a Kyvos MCP server, scoped to one Kyvos folder and AI space.",
-  "logo": "assets/kyvos-insights-icon.png",
+  "logo": "assets/kyvos-icon.png",
   "variables": {
     "type": "object",
     "properties": {
