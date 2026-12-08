@@ -1,12 +1,7 @@
 # kyvos-grok-plugins
 
-A Grok Build plugin marketplace for Kyvos. It works in both the Grok Build
-desktop app (ex-Cursor) and the Grok Build terminal app (TUI).
-
-| File                               | Read by          |
-|------------------------------------|------------------|
-| `.cursor-plugin/marketplace.json`  | Desktop app      |
-| `.grok-plugin/marketplace.json`    | TUI              |
+A Grok Build plugin marketplace for Kyvos, for the Grok Build desktop app
+(ex-Cursor). The marketplace is defined in `.cursor-plugin/marketplace.json`.
 
 ## Plugins
 
@@ -44,10 +39,8 @@ Then add the cloned folder as a plugin marketplace in Grok Build. Run
 
 ### 3. Install only the plugin, without a marketplace
 
-- **Desktop:** copy `plugins/kyvos-connect/` to `~/.cursor/plugins/local/kyvos-connect/` and restart Grok Build.
-- **TUI:** install the plugin from `plugins/kyvos-connect/` with Grok Build's plugin command.
-
-This needs no git, so a ZIP download works here, but you won't get updates
+Copy `plugins/kyvos-connect/` to `~/.cursor/plugins/local/kyvos-connect/` and
+restart Grok Build. This needs no git, so a ZIP download works here, but you won't get updates
 automatically.
 
 ## Troubleshooting
@@ -80,12 +73,12 @@ added to the URL as `?toolkit=<value>`.
 
 Pick one route, in this order of preference.
 
-#### 1. Desktop: Configure screen
+#### 1. Configure screen
 
 Open **Plugins → kyvos-connect → Configure**, fill in **Kyvos MCP URL**,
 **Kyvos folder name** and **Kyvos AI space name**, and pick a **Kyvos toolkit**.
 
-#### 2. Desktop: environment variables
+#### 2. Environment variables
 
 The plugin's own server reads its values only from the Configure screen, not
 from environment variables. To use environment variables instead, run the
@@ -125,20 +118,7 @@ server from your own `~/.cursor/mcp.json`, which reads them with `${env:NAME}`.
 3. Turn off the plugin's copy of `kyvos-mcp-server` so two don't run, then fully
    quit and reopen Grok Build.
 
-#### 3. TUI: your own config
-
-Add the server to `~/.grok/config.toml`:
-
-```toml
-[mcp_servers.kyvos-mcp-server]
-url = "${KYVOS_BASE_URL}?toolkit=${KYVOS_TOOLKIT}"
-
-[mcp_servers.kyvos-mcp-server.headers]
-Kyvos-Folder-Name = "${KYVOS_FOLDER_NAME}"
-Kyvos-Entity-Name = "${KYVOS_SPACE_NAME}"
-```
-
-#### 4. Fallback: your own mcp.json
+#### 3. Fallback: your own mcp.json
 
 Copy this block into `~/.cursor/mcp.json` with your real values, then disable
 the plugin's copy of the server so two don't run:
@@ -161,5 +141,5 @@ Never edit the plugin's cached files: plugin updates overwrite them.
 
 ### Check it works
 
-- **Desktop:** the server shows as connected in **Settings → MCP**.
-- **TUI:** `grok mcp list` shows `kyvos-mcp-server`, and `grok mcp doctor` reports it healthy.
+The server shows as connected in **Settings → MCP**. If it says it needs
+login, click it and sign in to Kyvos in the browser page that opens.
