@@ -1,4 +1,4 @@
-# kyvos-grok-plugins
+# Kyvos Plugins
 
 A Grok Build plugin marketplace for Kyvos, for the Grok Build desktop app
 (ex-Cursor). The marketplace is defined in `.cursor-plugin/marketplace.json`.
@@ -7,7 +7,7 @@ A Grok Build plugin marketplace for Kyvos, for the Grok Build desktop app
 
 | Plugin          | Folder                    | What it does                                                        |
 |-----------------|---------------------------|---------------------------------------------------------------------|
-| `kyvos-connect` | `plugins/kyvos-connect/`  | Connects to a Kyvos MCP server (`kyvos-mcp-server`), scoped to one folder, AI space and toolkit |
+| `kyvos` (Kyvos) | `plugins/kyvos/` | Connects to a Kyvos MCP server (`kyvos`), scoped to one folder, AI space and toolkit |
 
 ## Getting started
 
@@ -23,7 +23,7 @@ In Grok Build, add this URL as a plugin marketplace:
 https://github.com/amark-lab/kyvos-grok-plugin
 ```
 
-Then install `kyvos-connect` from it and fill in **Configure**
+Then install `kyvos` from it and fill in **Configure**
 (see [Configure](#configure)). You get updates when the repository changes.
 
 ### 2. Clone it and add the local folder
@@ -39,7 +39,7 @@ Then add the cloned folder as a plugin marketplace in Grok Build. Run
 
 ### 3. Install only the plugin, without a marketplace
 
-Copy `plugins/kyvos-connect/` to `~/.cursor/plugins/local/kyvos-connect/` and
+Copy `plugins/kyvos/` to `~/.cursor/plugins/local/kyvos/` and
 restart Grok Build. This needs no git, so a ZIP download works here, but you won't get updates
 automatically.
 
@@ -50,11 +50,11 @@ automatically.
 The marketplace was added from a folder that isn't a git repository, usually
 a ZIP download. To fix it:
 
-1. In Grok Build, uninstall `kyvos-connect` and remove that marketplace.
+1. In Grok Build, uninstall `kyvos` and remove that marketplace.
 2. Add the marketplace again using option 1 or 2 above.
-3. Install `kyvos-connect` and fill in **Configure** again.
+3. Install `kyvos` and fill in **Configure** again.
 
-## kyvos-connect
+## Kyvos plugin
 
 The plugin ships no URL or names of its own. Each user sets four values:
 
@@ -75,7 +75,7 @@ Pick one route, in this order of preference.
 
 #### 1. Configure screen
 
-Open **Plugins → kyvos-connect → Configure**, fill in **Kyvos MCP URL**,
+Open **Plugins → Kyvos → Configure**, fill in **Kyvos MCP URL**,
 **Kyvos folder name** and **Kyvos AI space name**, and pick a **Kyvos toolkit**.
 
 #### 2. Environment variables
@@ -104,7 +104,7 @@ server from your own `~/.cursor/mcp.json`, which reads them with `${env:NAME}`.
    ```json
    {
      "mcpServers": {
-       "kyvos-mcp-server": {
+       "kyvos": {
          "url": "${env:KYVOS_BASE_URL}?toolkit=${env:KYVOS_TOOLKIT}",
          "headers": {
            "Kyvos-Folder-Name": "${env:KYVOS_FOLDER_NAME}",
@@ -115,7 +115,7 @@ server from your own `~/.cursor/mcp.json`, which reads them with `${env:NAME}`.
    }
    ```
 
-3. Turn off the plugin's copy of `kyvos-mcp-server` so two don't run, then fully
+3. Turn off the plugin's copy of `kyvos` so two don't run, then fully
    quit and reopen Grok Build.
 
 #### 3. Fallback: your own mcp.json
@@ -126,7 +126,7 @@ the plugin's copy of the server so two don't run:
 ```json
 {
   "mcpServers": {
-    "kyvos-mcp-server": {
+    "kyvos": {
       "url": "https://mcp.example.com/mcp?toolkit=building_blocks",
       "headers": {
         "Kyvos-Folder-Name": "your-folder-name",

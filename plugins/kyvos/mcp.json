@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "kyvos-mcp-server": {
+    "kyvos": {
       "url": "${KYVOS_BASE_URL}?toolkit=${KYVOS_TOOLKIT}",
       "headers": {
         "Kyvos-Folder-Name": "${KYVOS_FOLDER_NAME}",
