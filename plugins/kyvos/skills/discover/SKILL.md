@@ -15,7 +15,7 @@ It never scans every KPI or the whole dataset.
 
 ## Who the questions are for
 
-In this skill, "asking a question" means calling a Kyvos tool: `kyvos_get_insights`, `kyvos_lookup_business_context_graph`, `kyvos_execute_query` or `kyvos_search_docs`. These questions are not put to the user.
+In this skill, "asking a question" means calling a Kyvos tool: `kyvos_get_insights`, `kyvos_get_semantic_model`, `kyvos_lookup_business_context_graph`, `kyvos_execute_query` or `kyvos_search_docs`. These questions are not put to the user.
 
 Ask the user something only when you cannot go on without them, for example when several models could fit and the request names none.
 
@@ -83,6 +83,8 @@ Two choices come from the `kyvos_get_aispace` response:
 - **Graph or no graph.** If it lists `Lookup Business Context Graph` and has a `business_context_graph` entry that fits the area, follow *Graph available*. Otherwise follow *No graph*.
 - **Documents.** Use `kyvos_search_docs` with any listed document whose purpose covers targets or thresholds. It is the source for the *Stated target missed* test.
 
+Before the first query, call `kyvos_get_semantic_model` for each model in scope. It returns the columns, measures and hierarchies, and the query rules `kyvos_execute_query` expects. Write every query from that response, never from guessed names.
+
 Two rules for queries:
 
 - Never join two semantic models in SQL. Query each one separately.
@@ -106,7 +108,7 @@ From the answers, note:
 
 Learn what matters from the AI space and the semantic model instead:
 
-- **Factors:** the KPIs and dimensions that the business context and its sample questions name for this area, matched to the model's columns.
+- **Factors:** the KPIs and dimensions that the business context and its sample questions name for this area, matched to the columns `kyvos_get_semantic_model` returned.
 - **Expected relationships:** only those the business context states, or that follow from how a KPI is defined (profit is revenue minus cost). Do not invent expectations.
 
 Then query the main KPIs by period, to see the grain, how much history there is and the overall trend.

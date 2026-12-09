@@ -16,7 +16,7 @@ The loop is what drives the skill. There is no fixed number of passes.
 
 ## Who the questions are for
 
-In this skill, "asking a question" means calling a Kyvos tool: `kyvos_get_insights`, `kyvos_lookup_business_context_graph`, `kyvos_execute_query` or `kyvos_search_docs`. These questions are not put to the user.
+In this skill, "asking a question" means calling a Kyvos tool: `kyvos_get_insights`, `kyvos_get_semantic_model`, `kyvos_lookup_business_context_graph`, `kyvos_execute_query` or `kyvos_search_docs`. These questions are not put to the user.
 
 Ask the user something only when you cannot go on without them:
 
@@ -109,6 +109,8 @@ Two choices come from the `kyvos_get_aispace` response:
 
 - **Graph or no graph.** If it lists `Lookup Business Context Graph` and has a `business_context_graph` entry that fits the metric, use *Graph available*. Otherwise use *No graph*.
 - **Documents.** Use `kyvos_search_docs` with any listed document whose purpose fits what a pass needs, such as thresholds, SOPs or corrective playbooks.
+
+Before the first query, call `kyvos_get_semantic_model` for each model you will query: the one that holds the metric, and any model that explains it. It returns the columns, measures and hierarchies, and the query rules `kyvos_execute_query` expects. Write every query from that response, never from guessed names.
 
 Two rules for queries:
 
