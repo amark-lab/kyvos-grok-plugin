@@ -2,8 +2,28 @@
   "name": "kyvos",
   "displayName": "Kyvos",
   "version": "0.2.0",
-  "description": "Connects Grok Build to a Kyvos MCP server, scoped to one Kyvos folder and AI space.",
-  "logo": "assets/kyvos-icon.svg",
+  "description": "Connect Grok Build to Kyvos semantic layer’s MCP server and skills for accurate, high-performance agentic analysis.",
+  "author": {
+    "name": "Kyvos"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "kyvos",
+    "semantic layer",
+    "semantic model",
+    "mcp",
+    "mcp server",
+    "business intelligence",
+    "analytics",
+    "governed metrics",
+    "natural language query",
+    "conversational bi",
+    "root cause analysis",
+    "insights",
+    "business context",
+    "olap"
+  ],
+  "logo": "assets/kyvos-icon.png",
   "skills": "./skills/",
   "variables": {
     "type": "object",

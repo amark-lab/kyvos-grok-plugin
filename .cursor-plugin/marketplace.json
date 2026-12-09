@@ -10,7 +10,7 @@
     {
       "name": "kyvos",
       "source": "./plugins/kyvos",
-      "description": "Connects Grok Build to a Kyvos MCP server, scoped to one Kyvos folder and AI space."
+      "description": "Connect Grok Build to Kyvos semantic layer’s MCP server and skills for accurate, high-performance agentic analysis."
     }
   ]
 }
