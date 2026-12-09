@@ -7,7 +7,7 @@ A Grok Build plugin marketplace for Kyvos, for the Grok Build desktop app
 
 | Plugin          | Folder                    | What it does                                                        |
 |-----------------|---------------------------|---------------------------------------------------------------------|
-| `kyvos` (Kyvos) | `plugins/kyvos/` | Connects to a Kyvos MCP server (`kyvos`), scoped to one folder, AI space and toolkit |
+| `kyvos` (Kyvos) | `plugins/kyvos/` | Connects to a Kyvos MCP server (`kyvos`), scoped to one folder, AI space and toolkit, and adds two analysis skills |
 
 ## Getting started
 
@@ -143,3 +143,23 @@ Never edit the plugin's cached files: plugin updates overwrite them.
 
 The server shows as connected in **Settings → MCP**. If it says it needs
 login, click it and sign in to Kyvos in the browser page that opens.
+
+### Skills
+
+The plugin adds two skills on top of the MCP server. Type the skill name, then
+your question:
+
+| Skill | Example | What it does |
+|---|---|---|
+| `explain-change` | `/explain-change why did refunds rise in November?` | Explains why a metric moved: confirms the change is real, then loops (pull data, show it, decide whether to go deeper) until the drivers are specific enough to act on or a clear stop rule is met |
+| `discover` | `/discover what am I missing in waste?` | Learns which factors matter for an area, then tests them for insights nobody asked about, and keeps the two or three that meet a concrete rule and survive a check |
+
+Both skills adapt to the toolkit you configured:
+
+- **`insights`:** they ask `kyvos_get_insights` one question at a time, read
+  each answer, and choose the next question from it.
+- **`building_blocks`:** they orchestrate the separate tools themselves. When
+  the AI space enables the business context graph, the graph decides what to
+  query; otherwise the semantic model and the AI space's business context do.
+  Search Docs is used when a document's purpose fits, for example thresholds
+  and playbooks.
