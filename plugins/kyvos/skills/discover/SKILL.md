@@ -132,7 +132,7 @@ Drop:
 - anything driven by one extreme value,
 - data quality problems that look like insights, such as nulls distorting an average.
 
-Check each remaining finding once: does it still hold when the period shifts by one? Drop any that fails.
+Check each remaining finding once: does it still hold when the period shifts by one? Drop any that fails, but note why. Findings that looked interesting and then failed a check go in *Also checked*.
 
 ## Outcomes
 
@@ -149,17 +149,50 @@ Every run ends in one of these. Say plainly which one it is.
 
 ## Present
 
-Use the AI space's summary context and the model's summary instructions when they give a format. Within that format, give each insight:
+The reader is a business user. They want the insights, the proof and the ideas they suggest, readable in under a minute. They do not want the mechanics. Use the AI space's summary context and the model's summary instructions when they give a format. Within that format, or by default, use this layout:
 
-1. **Title:** a short title in business language.
-2. **What we found:** two or three sentences.
-3. **Evidence:** the data that shows it, and which test it passed.
-4. **Why it matters:** the business impact, and the idea it suggests.
-5. **Confidence:** low, medium or high, based on the data volume and the check.
+```markdown
+## 2 things worth a look: Jul–Sep 2026
+Sales were flat on the quarter before ($62.5M, +0.0%); profit fell 1.6% to $10.6M.
 
-Then add:
+**At a glance**
+- **Premium Electronics discounts are almost 3× the policy cap:** 14.2% against a 6% ceiling, about $1.4M over.
+- **One cell explains the whole profit drop:** Premium Electronics fell $197K; the rest of the business grew.
+Both point at Premium Electronics, so one pricing review covers them.
 
-- **How we looked:** the graph questions, the factors tested, or the questions asked.
-- **What was run:** the SQL in a code block, or the questions asked of `kyvos_get_insights`.
+### 1. Premium Electronics discounts are almost 3× the policy cap
+Premium Electronics ran a 14.2% discount rate all quarter. The pricing policy caps it at 6% for a full quarter, and July–September is not a clearance period.
 
-Suggest one chart type per insight. Build a chart only when the user asks for one.
+| Premium Electronics | Q1 | Q2 | Q3 |
+|---|---:|---:|---:|
+| Discount rate | 9.8% | 12.0% | 14.2% |
+| Sales | ... | ... | $17.1M |
+
+**Why it matters:** the $1.4M over the cap is more than the cell's $1.65M profit, and the graph says Premium buyers don't respond to discounts.
+*Breaks the discount policy · High confidence · Chart: monthly discount rate with the cap drawn on it*
+
+### 2. ...
+
+**Also checked, didn't hold up**
+- September sales dipped below the prior six months, but February was lower still, so it's not a sustained break.
+
+*Based on: Sales Analysis model · retail context graph · Enterprise Discount & Markdown Policy*
+```
+
+### Writing rules
+
+- **At a glance first.** Open with one line of context, then one bullet per insight with its key number. If the insights share a root cause, say so in one line. A reader who stops here should have the whole story.
+- **Titles state the finding.** Write "Premium Electronics discounts are almost 3× the policy cap", not "Markdown analysis". Use the same title in the bullet and the section.
+- **Two sentences, then proof.** Each insight opens with at most two sentences: what happened, and the comparison that makes it unusual. Then comes one small table with only the rows that prove it. Do not restate the finding under a separate "Evidence" heading.
+- **Why it matters.** One sentence on the business impact, and the idea it suggests.
+- **One footer line per insight.** The test in plain words ("Breaks the discount policy", "Three stores carry most of profit"), the confidence (low, medium or high, based on data volume and the check), and one suggested chart.
+- **Also checked.** List the patterns that looked interesting but failed a check, one line each with the reason. This shows the scan was thorough without padding the insights.
+- **Readable labels.** Write periods as dates or quarters people use ("Jul–Sep 2026", "Q3"), not internal codes. Use business names for columns and measures.
+- **Numbers:**
+  - Round money in text ($62.5M, $197K).
+  - Show the sign on every change, and write rate changes in percentage points (pp).
+  - In the *At a glance* bullets, bold only the insight titles. Do not bold numbers in the prose.
+- **No mechanics.** Do not show SQL, graph questions, tool names or query counts. Cite documents by their title in the *Based on* line, not inside the prose.
+- **Charts on request.** Suggest a chart in the footer line. Build one only when the user asks.
+
+If the user asks how a number was produced, then show the query or question behind it.

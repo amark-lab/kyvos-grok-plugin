@@ -51,9 +51,9 @@ Repeat these four steps until a stop rule is met.
 
 1. **Pick the next angle.** On the first pass, take the drivers of the whole change. On later passes, take the driver the last pass marked to go deeper on. The flow sections below say where angles come from.
 2. **Pull the data.** Send independent questions in parallel, such as two KPIs or two segments that don't depend on each other.
-3. **Read and show.** Work out each driver's share of the total change, then tell the user what you pulled, the data (a small table), and what it shows.
+3. **Read and show.** Work out each driver's share of the total change, then tell the user in business terms what you looked at, the data (a small table), and what it shows. Do not show the queries.
 4. **Decide.** Check the stop rules below.
-   - **A stop rule is met:** stop and say which one.
+   - **A stop rule is met:** stop, and give the outcome it leads to.
    - **None is met:** continue. Name the next angle and why you chose it, then go back to step 1.
 
 ### When to go deeper
@@ -167,11 +167,44 @@ Every run ends in one of these. Say plainly which one it is.
 
 ## Final explanation
 
-Use the AI space's summary context and the model's summary instructions when they give a format. Within that format, or by default:
+The reader is a business user. They want the answer, the proof and the action; they do not want the mechanics. Use the AI space's summary context and the model's summary instructions when they give a format. Within that format, or by default, use this layout:
 
-1. **Headline:** "<Metric> moved from A to B (±X%) in <period>. <Drivers> account for Y% of the change."
-2. **Driver table:** driver, change, share of the total change.
-3. **How we got there:** the path from the metric down to each actionable driver (for example `Profit ← Refunds ← Store A: late deliveries`), and which stop rule ended the loop.
-4. **What is still unexplained,** and any caveats from the checks.
-5. **What was run:** the SQL in a code block, or the questions asked of `kyvos_get_insights`.
-6. **One offer** to go deeper, when the outcome is *Partly explained*.
+```markdown
+## Sales fell 8.2% in the week of Sep 21: a payment outage at Online - North
+**Explained** · −$420K (−8.2%) vs the week before · one driver accounts for 97%
+
+Sales ← North Digital ← checkouts on Sep 22–25 ← card payment failures ← Payment Provider A outage
+
+### What drove it
+| Driver | Change | Share |
+|---|---:|---:|
+| Payment outage, Online - North, Sep 22–25 | −$407K | 97% |
+| Other days in the week | −$13K | 3% |
+
+### The evidence
+<one table per major driver, showing only the rows that prove it>
+
+### What's being done / what to do
+- <actions already recorded, then recommended actions from the business rules>
+
+**Not explained:** <one line, or "nothing material">
+*Based on: Sales Analysis, Digital Operations and Incident Management models · retail context graph*
+```
+
+### Writing rules
+
+- **Lead with the answer.** The title states the change and its main cause. The next line gives the outcome, the size of the change and how much is explained.
+- **Show the path early.** Put the chain from the metric down to the cause on one line, right under the headline.
+- **Short driver names.** Keep each driver to a few words in the driver table. Details such as incident IDs and severities belong in the evidence.
+- **Evidence earns its place.** Use at most one table per major driver, and three tables in total. Keep only the rows and columns that prove the point. A day-by-day or segment table belongs only when timing or concentration is the proof.
+- **Readable labels.** Write periods as dates people use ("week of Sep 21", "Sep 22–25"), not internal codes like `2026-W39`. Use business names for columns and measures.
+- **Consistent numbers:**
+  - Round money in text ($420K, $1.2M); exact values go in tables only when the precision matters.
+  - Show the sign on every change.
+  - Write rate changes in percentage points (pp).
+- **Short prose.** Paragraphs of three sentences at most. Prefer a bullet to a long sentence.
+- **Actions as bullets.** List actions already recorded (for example on incidents) separately from recommended actions from the business rules.
+- **No mechanics.** Do not show SQL, tool names, query counts, or internal terms such as passes, angles or stop rules. End with the one *Based on* line naming the models, graph and documents used.
+- **One offer.** When the outcome is *Partly explained*, end with one offer to go deeper on a named driver.
+
+If the user asks how a number was produced, then show the query or question behind it.
